@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aurora Grand Hotel — refined stays, exceptional dining and unforgettable experiences." />
+  <title>Aurora Grand Hotel</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #101923;
+      --navy-2: #17232f;
+      --cream: #f7f3eb;
+      --white: #ffffff;
+      --gold: #c7a56b;
+      --gold-light: #e2c895;
+      --muted: #66717b;
+      --line: rgba(16, 25, 35, .12);
+      --shadow: 0 22px 60px rgba(16, 25, 35, .12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--navy);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { width: 100%; display: block; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+
+    .container { width: min(1180px, calc(100% - 40px)); margin: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+
+    h1, h2, h3 { font-family: "Playfair Display", serif; line-height: 1.08; }
+    h2 { font-size: clamp(2.1rem, 4vw, 3.7rem); }
+    .section { padding: 110px 0; }
+
+    /* Header */
+    .header {
+      position: fixed;
+      z-index: 50;
+      top: 0; left: 0; width: 100%;
+      transition: .35s ease;
+      color: white;
+    }
+    .header.scrolled {
+      background: rgba(16, 25, 35, .94);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 30px rgba(0,0,0,.15);
+    }
+    .nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .logo {
+      font-family: "Playfair Display", serif;
+      font-size: 1.35rem;
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+    .logo span { color: var(--gold-light); }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { font-size: .88rem; opacity: .9; transition: .25s; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta, .btn {
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: var(--navy);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .82rem;
+      transition: .3s ease;
+      cursor: pointer;
+    }
+    .nav-cta:hover, .btn:hover { transform: translateY(-2px); background: var(--gold-light); }
+    .menu {
+      display: none;
+      background: transparent;
+      border: 0;
+      color: white;
+      font-size: 1.7rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(7,13,19,.82), rgba(7,13,19,.38), rgba(7,13,19,.18)),
+        url("https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=2000&q=85") center/cover;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 180px;
+      background: linear-gradient(transparent, var(--white));
+    }
+    .hero-content { position: relative; z-index: 2; padding-top: 70px; max-width: 760px; }
+    .hero h1 {
+      font-size: clamp(3.4rem, 8vw, 7rem);
+      margin: 20px 0;
+      letter-spacing: -.045em;
+    }
+    .hero h1 em { color: var(--gold-light); font-style: normal; }
+    .hero-copy { max-width: 570px; font-size: 1.05rem; color: rgba(255,255,255,.82); }
+    .hero-actions { display: flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; }
+    .btn-outline {
+      background: rgba(255,255,255,.08);
+      color: white;
+      border: 1px solid rgba(255,255,255,.45);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .82rem;
+      transition: .3s;
+    }
+    .btn-outline:hover { background: white; color: var(--navy); transform: translateY(-2px); }
+
+    /* Booking */
+    .booking {
+      position: relative;
+      z-index: 5;
+      margin-top: -65px;
+    }
+    .booking-card {
+      background: white;
+      box-shadow: var(--shadow);
+      border-radius: 20px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr 1.1fr 1.1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+    .field label {
+      display: block;
+      font-size: .68rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+    .field input, .field select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px;
+      color: var(--navy);
+      background: #fafafa;
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--gold); }
+    .booking .btn { padding: 13px 22px; white-space: nowrap; }
+
+    /* Intro */
+    .intro { background: var(--cream); }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 80px; align-items: center; }
+    .intro-image { position: relative; }
+    .intro-image img { height: 570px; border-radius: var(--radius); }
+    .image-tag {
+      position: absolute;
+      right: -20px; bottom: 25px;
+      background: var(--navy);
+      color: white;
+      padding: 18px 20px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+    .image-tag strong { display: block; font-family: "Playfair Display"; font-size: 1.7rem; color: var(--gold-light); }
+    .intro-text h2 { margin: 18px 0; }
+    .intro-text p { color: var(--muted); max-width: 550px; margin-bottom: 24px; }
+    .signature { font-family: "Playfair Display"; font-size: 1.3rem; color: var(--navy); }
+
+    /* Rooms */
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 45px; }
+    .section-head p { max-width: 470px; color: var(--muted); }
+    .rooms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .room {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: .4s ease;
+    }
+    .room:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+    .room img { height: 270px; transition: .5s; }
+    .room:hover img { transform: scale(1.045); }
+    .room-body { padding: 24px; }
+    .room-body h3 { font-size: 1.65rem; margin-bottom: 8px; }
+    .room-body p { color: var(--muted); font-size: .9rem; margin-bottom: 18px; }
+    .room-meta { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 17px; }
+    .price strong { font-size: 1.2rem; }
+    .price small { color: var(--muted); }
+
+    /* Amenities */
+    .dark-section { background: var(--navy); color: white; }
+    .amenities-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center; }
+    .dark-section .eyebrow { color: var(--gold-light); }
+    .dark-section h2 { margin: 18px 0; }
+    .dark-section p { color: rgba(255,255,255,.65); }
+    .amenity-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,.12); }
+    .amenity {
+      background: var(--navy);
+      padding: 28px;
+      min-height: 145px;
+      transition: .3s;
+    }
+    .amenity:hover { background: var(--navy-2); }
+    .amenity-icon { font-size: 1.5rem; color: var(--gold-light); margin-bottom: 12px; }
+    .amenity h3 { font-size: 1.15rem; margin-bottom: 5px; }
+    .amenity p { font-size: .82rem; }
+
+    /* Gallery */
+    .gallery-grid { display: grid; grid-template-columns: 1.4fr .8fr .8fr; grid-template-rows: 250px 250px; gap: 12px; }
+    .gallery-grid img { height: 100%; border-radius: 14px; }
+    .gallery-grid .large { grid-row: span 2; }
+
+    /* Testimonials */
+    .testimonial { background: var(--cream); text-align: center; }
+    .quote { max-width: 780px; margin: 25px auto; font-family: "Playfair Display"; font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.35; }
+    .stars { color: var(--gold); letter-spacing: 5px; }
+    .guest { color: var(--muted); font-size: .9rem; }
+
+    /* Footer */
+    footer { background: #0b1219; color: white; padding: 70px 0 25px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 45px; }
+    footer h3 { font-size: 1.15rem; margin-bottom: 16px; }
+    footer p, footer a { color: rgba(255,255,255,.55); font-size: .86rem; }
+    footer a { display: block; margin-bottom: 8px; transition: .2s; }
+    footer a:hover { color: var(--gold-light); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); margin-top: 50px; padding-top: 20px; display: flex; justify-content: space-between; color: rgba(255,255,255,.4); font-size: .75rem; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(45px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal-left { opacity: 0; transform: translateX(-45px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal-right { opacity: 0; transform: translateX(45px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.show, .reveal-left.show, .reveal-right.show { opacity: 1; transform: translate(0); }
+    .delay-1 { transition-delay: .1s; }
+    .delay-2 { transition-delay: .2s; }
+    .delay-3 { transition-delay: .3s; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 25px;
+      transform: translate(-50%, 100px);
+      background: var(--navy);
+      color: white;
+      padding: 13px 20px;
+      border-radius: 999px;
+      z-index: 100;
+      box-shadow: var(--shadow);
+      transition: .35s;
+      font-size: .85rem;
+    }
+    .toast.show { transform: translate(-50%, 0); }
+
+    @media (max-width: 950px) {
+      .nav-links { 
+        position: absolute; top: 82px; left: 20px; right: 20px;
+        background: var(--navy); padding: 22px; border-radius: 16px;
+        flex-direction: column; align-items: stretch; gap: 15px;
+        opacity: 0; pointer-events: none; transform: translateY(-10px);
+        transition: .3s;
+      }
+      .nav-links.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+      .nav-links .nav-cta { text-align: center; }
+      .menu { display: block; }
+      .booking-card { grid-template-columns: 1fr 1fr; }
+      .booking-card .btn { width: 100%; }
+      .intro-grid, .amenities-grid { grid-template-columns: 1fr; gap: 45px; }
+      .rooms-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .container { width: min(100% - 28px, 1180px); }
+      .nav { height: 72px; }
+      .nav-links { top: 72px; left: 14px; right: 14px; }
+      .hero { min-height: 780px; }
+      .hero-content { padding-top: 50px; }
+      .hero h1 { font-size: 3.35rem; }
+      .booking { margin-top: -40px; }
+      .booking-card { grid-template-columns: 1fr; padding: 18px; }
+      .section { padding: 75px 0; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 15px; }
+      .rooms-grid, .amenity-list { grid-template-columns: 1fr; }
+      .intro-image img { height: 400px; }
+      .image-tag { right: 12px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px 200px; }
+      .gallery-grid .large { grid-row: span 2; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { display: block; }
+      .footer-bottom span { display: block; margin-top: 7px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header" id="header">
+    <div class="container nav">
+      <a class="logo" href="#home">AURORA <span>GRAND</span></a>
+
+      <button class="menu" id="menuBtn" aria-label="Open navigation">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#experience">Experience</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="#booking">Book Your Stay</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content reveal">
+        <span class="eyebrow">Luxury • Comfort • Experience</span>
+        <h1>Stay somewhere<br><em>extraordinary.</em></h1>
+        <p class="hero-copy">
+          Discover refined hospitality, beautifully designed spaces and thoughtful service
+          in the heart of the city.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#booking">Reserve a Room</a>
+          <a class="btn-outline" href="#rooms">Explore Rooms</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking" id="booking">
+      <div class="container">
+        <form class="booking-card reveal" id="bookingForm">
+          <div class="field">
+            <label for="checkin">Check-in</label>
+            <input id="checkin" type="date" required>
+          </div>
+          <div class="field">
+            <label for="checkout">Check-out</label>
+            <input id="checkout" type="date" required>
+          </div>
+          <div class="field">
+            <label for="guests">Guests</label>
+            <select id="guests">
+              <option>1 Guest</option>
+              <option selected>2 Guests</option>
+              <option>3 Guests</option>
+              <option>4 Guests</option>
+              <option>5+ Guests</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="room">Room</label>
+            <select id="room">
+              <option>Deluxe King</option>
+              <option>Grand Suite</option>
+              <option>Garden Residence</option>
+            </select>
+          </div>
+          <button class="btn" type="submit">Check Availability</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section intro" id="experience">
+      <div class="container intro-grid">
+        <div class="intro-image reveal-left">
+          <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=85" alt="Elegant hotel interior">
+          <div class="image-tag">
+            <strong>25+</strong>
+            Years of hospitality
+          </div>
+        </div>
+
+        <div class="intro-text reveal-right">
+          <span class="eyebrow">The Aurora Experience</span>
+          <h2>A quieter kind of luxury.</h2>
+          <p>
+            From the first welcome to your final morning, every detail is designed to feel
+            effortless. Settle into elegant rooms, discover exceptional cuisine and enjoy
+            attentive service without the formality.
+          </p>
+          <p>
+            Whether you're here for a weekend escape, a business trip or a special celebration,
+            Aurora Grand gives you space to slow down and enjoy the moment.
+          </p>
+          <span class="signature">— The Aurora Grand Team</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rooms">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Stay Your Way</span>
+            <h2>Rooms & suites</h2>
+          </div>
+          <p>Thoughtfully designed spaces with premium bedding, natural textures and everything you need for an effortless stay.</p>
+        </div>
+
+        <div class="rooms-grid">
+          <article class="room reveal delay-1">
+            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85" alt="Deluxe king room">
+            <div class="room-body">
+              <h3>Deluxe King</h3>
+              <p>Warm interiors, king-size bed and a city view for restful nights.</p>
+              <div class="room-meta">
+                <div class="price"><strong>₹8,500</strong> <small>/ night</small></div>
+                <a href="#booking">View →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="room reveal delay-2">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=85" alt="Luxury grand suite">
+            <div class="room-body">
+              <h3>Grand Suite</h3>
+              <p>Separate living space, premium amenities and panoramic city views.</p>
+              <div class="room-meta">
+                <div class="price"><strong>₹14,500</strong> <small>/ night</small></div>
+                <a href="#booking">View →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="room reveal delay-3">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85" alt="Garden residence">
+            <div class="room-body">
+              <h3>Garden Residence</h3>
+              <p>A spacious private retreat with natural light and a serene terrace.</p>
+              <div class="room-meta">
+                <div class="price"><strong>₹18,900</strong> <small>/ night</small></div>
+                <a href="#booking">View →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark-section">
+      <div class="container amenities-grid">
+        <div class="reveal-left">
+          <span class="eyebrow">Everything Considered</span>
+          <h2>More than a room.<br>A complete stay.</h2>
+          <p>Enjoy carefully selected facilities designed around comfort, wellness and memorable moments.</p>
+        </div>
+
+        <div class="amenity-list reveal-right">
+          <div class="amenity">
+            <div class="amenity-icon">✦</div>
+            <h3>Rooftop Dining</h3>
+            <p>Seasonal cuisine with panoramic evening views.</p>
+          </div>
+          <div class="amenity">
+            <div class="amenity-icon">◌</div>
+            <h3>Wellness Studio</h3>
+            <p>Fitness, yoga and relaxing treatments.</p>
+          </div>
+          <div class="amenity">
+            <div class="amenity-icon">⌁</div>
+            <h3>Infinity Pool</h3>
+            <p>A calm place to unwind from morning to sunset.</p>
+          </div>
+          <div class="amenity">
+            <div class="amenity-icon">◇</div>
+            <h3>24/7 Concierge</h3>
+            <p>Thoughtful assistance whenever you need it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">A Glimpse Inside</span>
+            <h2>Designed to be remembered.</h2>
+          </div>
+        </div>
+
+        <div class="gallery-grid reveal">
+          <img class="large" src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=85" alt="Hotel exterior">
+          <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85" alt="Hotel pool">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85" alt="Hotel restaurant">
+          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=85" alt="Hotel bedroom">
+          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=85" alt="Hotel spa">
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonial">
+      <div class="container reveal">
+        <span class="eyebrow">Guest Stories</span>
+        <div class="quote">
+          “From the room to the service, everything felt beautifully considered.
+          It was the kind of stay you don't want to end.”
+        </div>
+        <div class="stars">★★★★★</div>
+        <div class="guest">— Priya M., Bengaluru</div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="#home">AURORA <span>GRAND</span></a>
+          <p style="margin-top:15px; max-width:290px;">
+            Refined hospitality for modern travellers, business guests and unforgettable escapes.
+          </p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <a href="#rooms">Rooms & Suites</a>
+          <a href="#experience">Experience</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#booking">Reservations</a>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p>18 Grand Avenue, Kochi</p>
+          <p>+91 98765 43210</p>
+          <p>stay@auroragrand.com</p>
+        </div>
+        <div>
+          <h3>Follow</h3>
+          <a href="#">Instagram</a>
+          <a href="#">Facebook</a>
+          <a href="#">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Aurora Grand Hotel. All rights reserved.</span>
+        <span>Privacy • Terms</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Thank you! Your availability request has been received.</div>
+
+  <script>
+    const header = document.getElementById("header");
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    const toast = document.getElementById("toast");
+
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 40);
+    });
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+      menuBtn.textContent = navLinks.classList.contains("open") ? "×" : "☰";
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.textContent = "☰";
+      });
+    });
+
+    const revealElements = document.querySelectorAll(".reveal, .reveal-left, .reveal-right");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    const today = new Date().toISOString().split("T")[0];
+    const checkin = document.getElementById("checkin");
+    const checkout = document.getElementById("checkout");
+    checkin.min = today;
+    checkout.min = today;
+
+    checkin.addEventListener("change", () => {
+      checkout.min = checkin.value;
+      if (checkout.value && checkout.value <= checkin.value) {
+        checkout.value = "";
+      }
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3500);
+    });
+  </script>
+</body>
+</html>
