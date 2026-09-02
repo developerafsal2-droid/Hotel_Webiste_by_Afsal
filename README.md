@@ -1,6 +1,6 @@
 # Aurora Grand Hotel Website
 
-A modern, responsive and professional hotel website built using **HTML, CSS and JavaScript**. The design focuses on luxury, usability, smooth animations and mobile responsiveness.
+A modern, responsive and professional hotel website built using **HTML, CSS and JavaScript**. The design focuses on luxury, usability, smooth animations and mobile responsiveness..
 
 ## 📌 Project Overview
 
